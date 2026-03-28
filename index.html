@@ -1,0 +1,153 @@
+<!DOCTYPE html><html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>For You ❤️</title><style>
+    body {
+        margin: 0;
+        padding: 0;
+        background: black;
+        color: white;
+        font-family: 'Segoe UI', sans-serif;
+        overflow: hidden;
+        text-align: center;
+    }
+
+    .center {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        width: 90%;
+    }
+
+    h1 {
+        font-size: 45px;
+        margin-bottom: 20px;
+    }
+
+    p {
+        font-size: 20px;
+        line-height: 1.6;
+    }
+
+    button {
+        margin-top: 25px;
+        padding: 12px 25px;
+        border-radius: 30px;
+        border: none;
+        font-size: 18px;
+        cursor: pointer;
+        background: white;
+        color: #ff4d6d;
+    }
+
+    button:hover {
+        background: #ffe6eb;
+    }
+
+    .hidden {
+        display: none;
+    }
+
+    .fade {
+        animation: fade 1.5s;
+    }
+
+    @keyframes fade {
+        from {opacity: 0;}
+        to {opacity: 1;}
+    }
+
+    .heart {
+        position: absolute;
+        color: pink;
+        font-size: 20px;
+        animation: float 6s linear infinite;
+    }
+
+    @keyframes float {
+        from {transform: translateY(100vh);}
+        to {transform: translateY(-10vh);}
+    }
+</style></head><body><div class="center fade" id="step1">
+    <h1>Hey...</h1>
+    <p>I need just a little moment of your time.</p>
+    <button onclick="next(1)">Okay 👀</button>
+</div><div class="center hidden" id="step2">
+    <h1>Before we start...</h1>
+    <p>This isn’t something random.</p>
+    <button onclick="next(2)">Continue</button>
+</div><div class="center hidden" id="step3">
+    <h1>Out of everyone in this world...</h1>
+    <p>I chose to make this for you.</p>
+    <button onclick="next(3)">Why? 🤔</button>
+</div><div class="center hidden" id="step4">
+    <h1>Because...</h1>
+    <p>You have a way of making things feel lighter ✨</p>
+    <button onclick="next(4)">Tell me more</button>
+</div><div class="center hidden" id="step5">
+    <h1>And honestly...</h1>
+    <p>I don’t think you even realize how special you are.</p>
+    <button onclick="next(5)">Continue</button>
+</div><div class="center hidden" id="step6">
+    <h1>There are moments...</h1>
+    <p>Small ones... that stay in my mind longer than they should 💭</p>
+    <button onclick="next(6)">Like what?</button>
+</div><div class="center hidden" id="step7">
+    <h1>Like your smile 😊</h1>
+    <p>Or the way you talk about things you love...</p>
+    <button onclick="next(7)">And?</button>
+</div><div class="center hidden" id="step8">
+    <h1>And somehow...</h1>
+    <p>those little things started meaning a lot to me ❤️</p>
+    <button onclick="next(8)">Go on...</button>
+</div><div class="center hidden" id="step9">
+    <h1>So today...</h1>
+    <p>I didn’t want to just send a message.</p>
+    <button onclick="next(9)">Then?</button>
+</div><div class="center hidden" id="step10">
+    <h1>I wanted to create something...</h1>
+    <p>Something you could *feel*, not just read 💫</p>
+    <button onclick="next(10)">Final part 🎁</button>
+</div><div class="center hidden" id="final">
+    <h1>🎉 Happy Birthday ❤️ 🎂</h1>
+    <p>
+        I hope today reminds you how important you are.  
+        Not just today... but every day.  
+        And honestly...  
+        I’m really grateful that you’re in my life 💖  
+        <br><br>
+        And maybe...  
+        this is just the beginning of many more memories ✨
+    </p>
+</div><audio id="music" src="https://www.bensound.com/bensound-music/bensound-romantic.mp3"></audio>
+
+<script>
+function next(step) {
+    document.getElementById("step" + step).classList.add("hidden");
+
+    let nextStep = document.getElementById("step" + (step + 1)) || document.getElementById("final");
+    nextStep.classList.remove("hidden");
+    nextStep.classList.add("fade");
+
+    if(step === 1) {
+        document.getElementById("music").play();
+        startHearts();
+    }
+}
+
+function startHearts() {
+    setInterval(() => {
+        let heart = document.createElement("div");
+        heart.className = "heart";
+        heart.innerHTML = "💖";
+        heart.style.left = Math.random() * 100 + "vw";
+        heart.style.fontSize = (Math.random() * 20 + 10) + "px";
+
+        document.body.appendChild(heart);
+
+        setTimeout(() => heart.remove(), 6000);
+    }, 300);
+}
+</script></body>
+</html>
